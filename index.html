@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#030513" />
+  <title>متجر CD</title>
+
+  <style>
+    :root{
+      --bg0:#030513;
+      --bg1:#060a22;
+      --glass: rgba(255,255,255,.07);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.66);
+      --accent: #7c3aed;
+      --accent2:#22d3ee;
+      --good:#34d399;
+      --shadow: 0 24px 80px rgba(0,0,0,.6);
+      --radius: 18px;
+      --spot-x: 55%;
+      --spot-y: 28%;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 70% 20%, rgba(124,58,237,.18), transparent 60%),
+        radial-gradient(900px 600px at 20% 80%, rgba(34,211,238,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 70%, #020312);
+      overflow-x:hidden;
+    }
+
+    /* Starfield */
+    #starfield{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:-3;
+      background: radial-gradient(1000px 600px at 50% 10%, rgba(255,255,255,.08), transparent 60%);
+    }
+
+    /* Spotlight */
+    .spotlight{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      pointer-events:none;
+      background:
+        radial-gradient(600px 420px at var(--spot-x) var(--spot-y), rgba(124,58,237,.18), transparent 60%),
+        radial-gradient(520px 380px at calc(var(--spot-x) + 8%) calc(var(--spot-y) + 12%), rgba(34,211,238,.14), transparent 62%);
+      mix-blend-mode: screen;
+      filter: blur(0.5px);
+    }
+
+    /* Atmos */
+    .atmos{
+      position:fixed;
+      inset:-40px;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        radial-gradient(900px 500px at 20% 15%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(1100px 650px at 85% 75%, rgba(255,255,255,.04), transparent 60%),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,.022),
+          rgba(255,255,255,.022) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      opacity:.22;
+      mask-image: radial-gradient(900px 700px at 50% 30%, #000 35%, transparent 75%);
+    }
+
+    .wrap{
+      width:min(1140px, calc(100% - 32px));
+      margin:0 auto;
+      padding: 20px 0 72px;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      padding:14px 0;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(3,5,19,.78), rgba(3,5,19,.28));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      width:min(1140px, calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      user-select:none;
+      min-width: 240px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .brand small{
+      display:block;
+      color:var(--muted);
+      margin-top:2px;
+      font-size:12px;
+    }
+
+    /* CD Logo */
+    .logoBox{
+      width:48px; height:48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+    .logoSvg{
+      width:42px;
+      height:42px;
+      display:block;
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.22);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      text-decoration:none;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.085);
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 16px 40px rgba(0,0,0,.32);
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.primary{
+      border-color: rgba(124,58,237,.35);
+      background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(34,211,238,.14));
+    }
+
+    .pill{
+      font-size:12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.82);
+      white-space:nowrap;
+    }
+
+    .panel{
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 260px at 20% 0%, rgba(124,58,237,.24), transparent 62%),
+        radial-gradient(520px 280px at 90% 20%, rgba(34,211,238,.16), transparent 58%);
+      pointer-events:none;
+      opacity:.85;
+    }
+    .panel > *{ position:relative; }
+
+    .hero{
+      padding: 46px 0 6px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+
+    .hero-main{
+      padding: 22px 22px 18px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.82);
+      font-size:12px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2{
+      margin:0 0 10px;
+      font-size: clamp(26px, 3.4vw, 42px);
+      line-height:1.2;
+    }
+
+    .hero p{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .note{
+      margin-top:14px;
+      font-size:12px;
+      color: rgba(255,255,255,.70);
+      line-height: 1.9;
+    }
+
+    .hero-side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      justify-content:space-between;
+    }
+
+    .stat{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .stat b{
+      display:block;
+      font-size:14px;
+      margin-bottom:6px;
+    }
+    .stat span{
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    section{
+      padding: 22px 0 0;
+      scroll-margin-top: 92px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin: 26px 0 12px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .categories{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .category{
+      grid-column: span 12;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+      box-shadow: 0 18px 60px rgba(0,0,0,.38);
+      backdrop-filter: blur(14px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .category::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(500px 260px at 18% 0%, rgba(124,58,237,.22), transparent 65%),
+        radial-gradient(520px 280px at 88% 30%, rgba(34,211,238,.14), transparent 62%);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .category > *{ position:relative; }
+
+    .cat-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 8px 6px 12px;
+    }
+
+    .cat-head h4{
+      margin:0;
+      font-size: 16px;
+    }
+
+    .tag{
+      font-size:12px;
+      color: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      padding: 6px 10px;
+      border-radius:999px;
+    }
+
+    .plans{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      padding: 4px;
+    }
+
+    .plan{
+      grid-column: span 12;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      border-radius: 18px;
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+      transform-style: preserve-3d;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .plan::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 260px at 20% 0%, rgba(124,58,237,.18), transparent 62%);
+      opacity:.6;
+      pointer-events:none;
+    }
+
+    .plan:hover{
+      border-color: rgba(255,255,255,.22);
+      background: rgba(0,0,0,.26);
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+      filter: saturate(1.08);
+      transform: translateY(-2px);
+    }
+
+    .plan > *{ position:relative; }
+
+    .plan-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .plan-title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .plan-title b{
+      font-size: 15px;
+      letter-spacing:.2px;
+    }
+
+    .mini{
+      font-size:12px;
+      color: rgba(255,255,255,.64);
+      line-height: 1.8;
+    }
+
+    .price{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:4px;
+      text-align:left;
+      min-width: 120px;
+    }
+
+    .price strong{
+      font-size: 18px;
+      color: rgba(255,255,255,.95);
+    }
+
+    .price small{
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    .features{
+      margin: 8px 0 12px;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 6px;
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .features li{
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+    }
+
+    .chk{
+      width:16px; height:16px;
+      border-radius: 6px;
+      margin-top:3px;
+      background: linear-gradient(135deg, rgba(52,211,153,.95), rgba(34,211,238,.75));
+      box-shadow: 0 0 20px rgba(52,211,153,.18);
+      flex: 0 0 16px;
+    }
+
+    .plan-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    footer{
+      margin-top: 28px;
+      padding: 24px 0 44px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.72);
+    }
+
+    footer .foot{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    /* Hidden YouTube player */
+    #ytPlayer{
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+    @media (min-width: 720px){
+      .plan{ grid-column: span 6; }
+    }
+    @media (min-width: 980px){
+      .category{ grid-column: span 6; }
+      .plan{ grid-column: span 6; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .btn, .plan{ transition:none; }
+      .plan:hover{ transform:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="atmos" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand" role="banner">
+        <div class="logoBox" aria-hidden="true">
+          <!-- CD Logo (Inline SVG) -->
+          <svg class="logoSvg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cdg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7c3aed" stop-opacity="1"/>
+                <stop offset="1" stop-color="#22d3ee" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Crown -->
+            <g transform="translate(0,8)">
+              <path d="M40 86 L64 52 L110 86 L156 52 L180 86 L170 106 L50 106 Z"
+                    fill="url(#cdg)" opacity="0.95"/>
+              <circle cx="64" cy="52" r="8" fill="#ffffff" opacity="0.75"/>
+              <circle cx="110" cy="86" r="9" fill="#ffffff" opacity="0.85"/>
+              <circle cx="156" cy="52" r="8" fill="#ffffff" opacity="0.75"/>
+              <path d="M52 110 H168" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- CD Text -->
+            <text x="110" y="182" text-anchor="middle"
+                  font-family="system-ui, Arial Black, Arial"
+                  font-weight="900" font-size="92"
+                  fill="#ffffff" opacity="0.95">CD</text>
+          </svg>
+        </div>
+
+        <div>
+          <h1>متجر CD</h1>
+          <small>اشتراكات وخدمات رقمية</small>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <span class="pill">الموسيقى تعمل تلقائياً بعد أول لمسة</span>
+        <a class="btn" href="#plans">الإشتراكات</a>
+        <button class="btn primary" id="whatsTopBtn" type="button">واتساب</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="panel hero-main">
+          <span class="badge">CD STORE</span>
+          <h2>مرحباً بكم في عالمي الخاص</h2>
+          <p>أنتم الآن تطلبون المنتج الرقمي من الفضاء الخارجي.</p>
+
+          <div class="cta">
+            <a class="btn primary" href="#plans">عرض الإشتراكات</a>
+            <button class="btn" id="warpBtn" type="button">Warp</button>
+          </div>
+
+          <div class="note">
+            عند الضغط على "طلب" يتم تجهيز رسالة الطلب تلقائياً على واتساب بنفس التفاصيل.
+          </div>
+        </div>
+
+        <div class="panel hero-side">
+          <div class="stat">
+            <b>سرعة تنفيذ</b>
+            <span>الطلب يصلني على واتساب مباشرة وبكل التفاصيل.</span>
+          </div>
+          <div class="stat">
+            <b>تجربة مرتبة</b>
+            <span>واجهة هادئة بتأثيرات ضوء ونجوم بدون إزعاج.</span>
+          </div>
+          <div class="stat">
+            <b>واتساب</b>
+            <span><bdi dir="ltr">07728257333</bdi></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="section-title">
+        <div>
+          <h3>الإشتراكات</h3>
+          <p>اختر الباقة واضغط "طلب" ليتم فتح واتساب برسالة جاهزة.</p>
+        </div>
+        <span class="pill">الأسعار بالدينار</span>
+      </div>
+
+      <div class="categories">
+
+        <!-- ChatGPT -->
+        <div class="category">
+          <div class="cat-head">
+            <h4>الخانة الأولى</h4>
+            <span class="tag"><bdi dir="ltr">ChatGPT</bdi></span>
+          </div>
+
+          <div class="plans">
+            <article class="plan" data-plan="ChatGPT Pro" data-price="15000" data-period="شهرياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">ChatGPT Pro</bdi></b>
+                  <small class="mini">مناسب للاستخدام القوي والأعمال</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="15000">15000</strong>
+                  <small>شهرياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>استخدام سريع ومريح</span></li>
+                <li><span class="chk"></span><span>مناسب للمشاريع</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">الرسالة تنكتب تلقائياً</span>
+              </div>
+            </article>
+
+            <article class="plan" data-plan="ChatGPT Plus" data-price="10000" data-period="شهرياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">ChatGPT Plus</bdi></b>
+                  <small class="mini">أفضل توازن بين السعر والاستخدام</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="10000">10000</strong>
+                  <small>شهرياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>مناسب للدراسة والعمل</span></li>
+                <li><span class="chk"></span><span>تجربة ثابتة</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">ضغطة واحدة وتفتح واتساب</span>
+              </div>
+            </article>
+
+            <article class="plan" data-plan="ChatGPT (3 Months)" data-price="35000" data-period="لمدة 3 أشهر">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">ChatGPT (3 Months)</bdi></b>
+                  <small class="mini">خيار توفير لمدة أطول</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="35000">35000</strong>
+                  <small>لمدة 3 أشهر</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>مدة أطول بسعر أوفر</span></li>
+                <li><span class="chk"></span><span>مناسب للمشاريع المتوسطة</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">اكتب ملاحظاتك داخل واتساب</span>
+              </div>
+            </article>
+
+            <article class="plan" data-plan="ChatGPT GO" data-price="50000" data-period="سنوياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">ChatGPT GO</bdi></b>
+                  <small class="mini">اشتراك سنوي</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="50000">50000</strong>
+                  <small>سنوياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>ممتاز للاستخدام المستمر</span></li>
+                <li><span class="chk"></span><span>راحة بال لمدة سنة</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">تحويل مباشر</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Gemini -->
+        <div class="category">
+          <div class="cat-head">
+            <h4>الخانة الثانية</h4>
+            <span class="tag"><bdi dir="ltr">Gemini</bdi></span>
+          </div>
+
+          <div class="plans">
+            <article class="plan" data-plan="Gemini Pro (Annual)" data-price="40000" data-period="سنوياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">Gemini Pro (Annual)</bdi></b>
+                  <small class="mini">خيار سنوي قوي</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="40000">40000</strong>
+                  <small>سنوياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>مناسب للاستخدام الطويل</span></li>
+                <li><span class="chk"></span><span>استقرار وسهولة</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">يتم إرسال التفاصيل تلقائياً</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Canva -->
+        <div class="category">
+          <div class="cat-head">
+            <h4>الخانة الثالثة</h4>
+            <span class="tag"><bdi dir="ltr">Canva</bdi></span>
+          </div>
+
+          <div class="plans">
+            <article class="plan" data-plan="Canva Pro" data-price="10000" data-period="سنوياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">Canva Pro</bdi></b>
+                  <small class="mini">تصميم بسهولة</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="10000">10000</strong>
+                  <small>سنوياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>مناسب للتصميم والمحتوى</span></li>
+                <li><span class="chk"></span><span>سريع ومريح للطلاب والصفحات</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">تواصل مباشر</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- CapCut -->
+        <div class="category">
+          <div class="cat-head">
+            <h4>الخانة الرابعة</h4>
+            <span class="tag"><bdi dir="ltr">CapCut</bdi></span>
+          </div>
+
+          <div class="plans">
+            <article class="plan" data-plan="CapCut" data-price="10000" data-period="شهرياً">
+              <div class="plan-top">
+                <div class="plan-title">
+                  <b><bdi dir="ltr">CapCut</bdi></b>
+                  <small class="mini">تحرير فيديو بسلاسة</small>
+                </div>
+                <div class="price">
+                  <strong class="priceValue" data-price="10000">10000</strong>
+                  <small>شهرياً</small>
+                </div>
+              </div>
+              <ul class="features">
+                <li><span class="chk"></span><span>مناسب للفيديوهات القصيرة</span></li>
+                <li><span class="chk"></span><span>خيار شهري مرن</span></li>
+              </ul>
+              <div class="plan-actions">
+                <button class="btn primary orderBtn" type="button">طلب</button>
+                <span class="mini">يتم إرسال التفاصيل تلقائياً</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>
+          <b>متجر CD</b>
+          <div style="margin-top:6px; color: rgba(255,255,255,.62); font-size:13px;">
+            واتساب: <bdi dir="ltr">07728257333</bdi>
+          </div>
+        </div>
+        <button class="btn" id="whatsFooterBtn" type="button">فتح واتساب</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Hidden YouTube Player (no visible link) -->
+  <div id="ytPlayer" aria-hidden="true"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    /***********************
+     * Settings (تحكم بي من خلال الكود)
+     ***********************/
+    const WHATSAPP_INTL = "9647728257333";
+    const SITE_NAME = "متجر CD";
+
+    // الموسيقى الهادئة من رابطك (بدون رابط ظاهر)
+    const MUSIC = {
+      enabled: true,
+      videoId: "gCWaRhNUvfc",
+      volume: 22
+    };
+
+    // تأثير Warp (اختياري)
+    let warp = false;
+
+    /***********************
+     * WhatsApp
+     ***********************/
+    function openWhatsApp(message){
+      const url = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function formatPriceAR(n){
+      try{
+        return new Intl.NumberFormat("ar-IQ").format(n);
+      }catch(_){
+        const map = "٠١٢٣٤٥٦٧٨٩";
+        return String(n).replace(/[0-9]/g, d => map[d]);
+      }
+    }
+
+    // Render prices in Arabic digits
+    document.querySelectorAll(".priceValue").forEach(el=>{
+      const n = Number(el.dataset.price);
+      if(Number.isFinite(n)) el.textContent = formatPriceAR(n);
+    });
+
+    // Top WhatsApp
+    document.getElementById("whatsTopBtn").addEventListener("click", ()=>{
+      openWhatsApp(`السلام عليكم\nأريد الاستفسار/الطلب من ${SITE_NAME}`);
+    });
+
+    // Footer WhatsApp
+    document.getElementById("whatsFooterBtn").addEventListener("click", ()=>{
+      openWhatsApp(`السلام عليكم\nأريد الاستفسار/الطلب من ${SITE_NAME}`);
+    });
+
+    // Order buttons
+    document.querySelectorAll(".orderBtn").forEach(btn=>{
+      btn.addEventListener("click", (e)=>{
+        const card = e.currentTarget.closest(".plan");
+        const plan = card.dataset.plan || "";
+        const period = card.dataset.period || "";
+        const price = Number(card.dataset.price || "0");
+
+        const msg =
+`السلام عليكم
+أريد طلب: ${plan}
+السعر: ${formatPriceAR(price)} دينار
+المدة: ${period}
+مرسل من موقع ${SITE_NAME}`;
+
+        openWhatsApp(msg);
+      });
+    });
+
+    /***********************
+     * Background Music (YouTube hidden)
+     * لا يوجد زر للزبون للتحكم
+     ***********************/
+    let player = null;
+    let ytReady = false;
+    let userGesture = false;
+    let started = false;
+
+    function startMusicIfPossible(){
+      if(!MUSIC.enabled) return;
+      if(started) return;
+      if(!userGesture) return;
+      if(!player || !ytReady) return;
+
+      started = true;
+      try{ player.setVolume(MUSIC.volume); }catch(_){}
+      try{ player.playVideo(); }catch(_){}
+    }
+
+    window.onYouTubeIframeAPIReady = function(){
+      if(!MUSIC.enabled) return;
+
+      player = new YT.Player("ytPlayer",{
+        height:"0",
+        width:"0",
+        videoId: MUSIC.videoId,
+        playerVars:{
+          autoplay:0,
+          controls:0,
+          disablekb:1,
+          fs:0,
+          modestbranding:1,
+          playsinline:1,
+          rel:0,
+          loop:1,
+          playlist: MUSIC.videoId
+        },
+        events:{
+          onReady: ()=>{
+            ytReady = true;
+            try{ player.setVolume(MUSIC.volume); }catch(_){}
+            startMusicIfPossible();
+          }
+        }
+      });
+    };
+
+    // Required by browsers: start after first interaction (بدون زر)
+    function markGesture(){
+      userGesture = true;
+      startMusicIfPossible();
+    }
+    document.addEventListener("pointerdown", markGesture, { once:true, passive:true });
+    document.addEventListener("keydown", markGesture, { once:true });
+
+    /***********************
+     * Spotlight move
+     ***********************/
+    function setSpotlightFromEvent(e){
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      document.documentElement.style.setProperty("--spot-x", x.toFixed(2) + "%");
+      document.documentElement.style.setProperty("--spot-y", y.toFixed(2) + "%");
+    }
+    window.addEventListener("pointermove", setSpotlightFromEvent, {passive:true});
+
+    /***********************
+     * Starfield Canvas + Warp
+     ***********************/
+    const canvas = document.getElementById("starfield");
+    const ctx2d = canvas.getContext("2d", { alpha: true });
+
+    let W=0, H=0, DPR=1;
+    let stars = [];
+    let speed = 0.6;
+
+    function resize(){
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = Math.floor(window.innerWidth * DPR);
+      H = canvas.height = Math.floor(window.innerHeight * DPR);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      const count = Math.floor((window.innerWidth * window.innerHeight) / 9000);
+      stars = Array.from({length: Math.max(120, count)}, () => ({
+        x: (Math.random()*2 - 1) * W,
+        y: (Math.random()*2 - 1) * H,
+        z: Math.random() * W,
+        r: Math.random()*1.4 + 0.3
+      }));
+    }
+    window.addEventListener("resize", resize);
+
+    function draw(){
+      ctx2d.clearRect(0,0,W,H);
+      ctx2d.save();
+      ctx2d.translate(W/2, H/2);
+
+      const warpMul = warp ? 3.0 : 1.0;
+      const localSpeed = speed * warpMul * DPR;
+
+      for (const s of stars){
+        s.z -= localSpeed;
+        if (s.z <= 1){
+          s.z = W;
+          s.x = (Math.random()*2 - 1) * W;
+          s.y = (Math.random()*2 - 1) * H;
+          s.r = Math.random()*1.4 + 0.3;
+        }
+        const k = 128 / s.z;
+        const x = s.x * k;
+        const y = s.y * k;
+        const size = s.r * k * 1.8;
+
+        const alpha = Math.min(1, 0.18 + (1 - s.z / W));
+        ctx2d.globalAlpha = alpha;
+
+        ctx2d.beginPath();
+        ctx2d.arc(x, y, Math.max(0.7, size), 0, Math.PI*2);
+        ctx2d.fillStyle = "rgba(255,255,255,0.9)";
+        ctx2d.fill();
+
+        if (warp){
+          ctx2d.globalAlpha = alpha * 0.22;
+          ctx2d.beginPath();
+          ctx2d.moveTo(x, y);
+          ctx2d.lineTo(x * 1.25, y * 1.25);
+          ctx2d.strokeStyle = "rgba(34,211,238,0.85)";
+          ctx2d.lineWidth = Math.max(1, size*0.8);
+          ctx2d.stroke();
+        }
+      }
+
+      ctx2d.restore();
+      requestAnimationFrame(draw);
+    }
+
+    // Warp button
+    const warpBtn = document.getElementById("warpBtn");
+    warpBtn.addEventListener("click", ()=>{
+      warp = !warp;
+      warpBtn.textContent = warp ? "إيقاف Warp" : "Warp";
+    });
+
+    // Start
+    resize();
+    draw();
+  </script>
+</body>
+</html>
